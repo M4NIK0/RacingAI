@@ -39,4 +39,27 @@ namespace my_ai
         if (this->activation && this->activation)
             *this->output = this->activation(this->bias, this->inputs, this->weights);
     }
+
+    const std::vector<std::shared_ptr<double>>& neuron::getInputs() const
+    {
+        return this->inputs;
+    }
+
+    const std::vector<double>& neuron::getWeights() const
+    {
+        return this->weights;
+    }
+
+    const double& neuron::getBias() const
+    {
+        return this->bias;
+    }
+
+    std::ostream& operator<<(std::ostream& os, const neuron& n)
+    {
+        os << "Neuron { bias=" << n.getBias()
+           << ", inputs=" << n.getInputs().size()
+           << ", weights=" << n.getWeights().size() << " }";
+        return os;
+    }
 }
