@@ -18,14 +18,15 @@ namespace my_ai
             ~neuron();
 
             void reset();
-            void setActivationFct(std::function<double(double, std::vector<std::shared_ptr<double>>)> &fct);
+            void setActivationFct(std::function<double(double, std::vector<std::shared_ptr<double>>&, std::vector<double>&)> &fct);
             void update();
             void addInput(const std::shared_ptr<double>& input);
 
         private:
-            std::function<double(double, std::vector<std::shared_ptr<double>>&)> activation;
+            std::function<double(double, std::vector<std::shared_ptr<double>>&, std::vector<double>&)> activation;
             double bias = 0.0f;
             std::shared_ptr<double> output;
             std::vector<std::shared_ptr<double>> inputs;
+            std::vector<double> weights;
     };
 }

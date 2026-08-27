@@ -23,7 +23,7 @@ namespace my_ai
         this->inputs.clear();
     }
 
-    void neuron::setActivationFct(std::function<double(double, std::vector<std::shared_ptr<double>>)> &fct)
+    void neuron::setActivationFct(std::function<double(double, std::vector<std::shared_ptr<double>>&, std::vector<double>&)> &fct)
     {
         this->activation = fct;
     }
@@ -36,6 +36,6 @@ namespace my_ai
     void neuron::update()
     {
         if (this->activation && this->activation)
-            *this->output = this->activation(this->bias, this->inputs);
+            *this->output = this->activation(this->bias, this->inputs, this->weights);
     }
 }
