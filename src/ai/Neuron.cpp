@@ -31,6 +31,7 @@ namespace my_ai
     void neuron::addInput(const std::shared_ptr<double>& input)
     {
         this->inputs.push_back(input);
+        this->weights.push_back(0.0);
     }
 
     void neuron::update()
